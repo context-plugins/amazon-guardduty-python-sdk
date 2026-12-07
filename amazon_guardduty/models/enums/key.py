@@ -1,0 +1,37 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class Key(str, Enum):
+    """Specific indicator keys observed in the attack sequence. For description of the valid values for key, see Attack
+    sequence finding details in the Amazon GuardDuty User Guide."""
+
+    SUSPICIOUS_USER_AGENT = "SUSPICIOUS_USER_AGENT"
+    SUSPICIOUS_NETWORK = "SUSPICIOUS_NETWORK"
+    MALICIOUS_IP = "MALICIOUS_IP"
+    TOR_IP = "TOR_IP"
+    ATTACK_TACTIC = "ATTACK_TACTIC"
+    HIGH_RISK_API = "HIGH_RISK_API"
+    ATTACK_TECHNIQUE = "ATTACK_TECHNIQUE"
+    UNUSUAL_API_FOR_ACCOUNT = "UNUSUAL_API_FOR_ACCOUNT"
+    UNUSUAL_ASN_FOR_ACCOUNT = "UNUSUAL_ASN_FOR_ACCOUNT"
+    UNUSUAL_ASN_FOR_USER = "UNUSUAL_ASN_FOR_USER"
+    SUSPICIOUS_PROCESS = "SUSPICIOUS_PROCESS"
+    MALICIOUS_DOMAIN = "MALICIOUS_DOMAIN"
+    MALICIOUS_PROCESS = "MALICIOUS_PROCESS"
+    CRYPTOMINING_IP = "CRYPTOMINING_IP"
+    CRYPTOMINING_DOMAIN = "CRYPTOMINING_DOMAIN"
+    CRYPTOMINING_PROCESS = "CRYPTOMINING_PROCESS"
+    MALICIOUS_FILE = "MALICIOUS_FILE"
+    VULNERABILITY = "VULNERABILITY"
+    MALICIOUS_PACKAGE = "MALICIOUS_PACKAGE"
+    MISCONFIGURATION = "MISCONFIGURATION"
+    REACHABILITY = "REACHABILITY"
+    SENSITIVE_DATA = "SENSITIVE_DATA"
+
+    __str__ = str.__str__
+
+
+KeyOrStr: TypeAlias = Annotated[Key | str, open_enum_validator(Key)]
